@@ -5,6 +5,7 @@ import { useState } from "react"
 export default function XCAL(){
 
     const[digit, setDigit] = useState("")
+    const [finalVal, setFinalVal] = useState(null)
 
     const digitHandler = (e) => {
         const digitVal = e.target.value
@@ -17,17 +18,26 @@ export default function XCAL(){
 
     }
 
+    const operatorHandler = (e) => {
+        const digitValue = Number(digit)
+        const opVal = e.target.value
+        setFinalVal((prev)=>{
+            if(opVal === "+") return prev+digitValue
+        })
+    }
+
     return(
         <>
            <h1> React Calculator </h1>
            <div>
-            <input type="text" value={digit} onChange={inputHandler}/>
+            <input type="text" value={digit}/>
            </div>
+           <div>{finalVal}</div>
            <div className="calc-grid">
                 <button value="7" onClick={digitHandler}>7</button>
                 <button value="8" onClick={digitHandler}>8</button>
                 <button value="9" onClick={digitHandler}>9</button>
-                <button>+</button>
+                <button value="+" onClick={operatorHandler}>+</button>
 
                 <button value="4" onClick={digitHandler}>4</button>
                 <button value="5" onClick={digitHandler}>5</button>
